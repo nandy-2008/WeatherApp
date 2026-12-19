@@ -33,6 +33,8 @@ const humidityText = document.getElementById('humidity');
 const windSpeedText = document.getElementById('wind-speed');
 const feelsLikeText = document.getElementById('feels-like');
 const locationDetailText = document.getElementById('location-detail');
+const sunriseTimeText = document.getElementById('sunrise-time');
+const sunsetTimeText = document.getElementById('sunset-time');
 
 const hourlyForecastContainer = document.getElementById('hourly-forecast');
 const dailyForecastContainer = document.getElementById('daily-forecast');
@@ -176,6 +178,31 @@ function formatDay(dateString) {
   return { dayName, shortDate };
 }
 
+// Format a sunrise/sunset time (ISO string) into a readable local time
+function formatSunTime(isoString) {
+  if (!isoString || typeof isoString !== 'string') {
+    return 'N/A';
+  }
+
+  // Open-Meteo returns local ISO times like "2026-12-19T06:25" when timezone=auto.
+  // We parse the hour/minute directly to avoid the browser re-interpreting timezones.
+  const match = isoString.match(/T(\d{2}):(\d{2})/);
+  if (match) {
+    const hours = Number(match[1]);
+    const minutes = Number(match[2]);
+    const date = new Date();
+    date.setHours(hours, minutes, 0, 0);
+    return date.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+  }
+
+  // Fallback: try normal Date parsing
+  const date = new Date(isoString);
+  if (Number.isNaN(date.getTime())) {
+    return 'N/A';
+  }
+  return date.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+}
+
 // ------------------------------------------
 // 5. Recent searches (localStorage)
 // ------------------------------------------
@@ -310,7 +337,7 @@ function buildWeatherUrl(latitude, longitude) {
     `&longitude=${longitude}` +
     '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m' +
     '&hourly=temperature_2m,weather_code,precipitation_probability' +
-    '&daily=weather_code,temperature_2m_max,temperature_2m_min' +
+    '&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset' +
     '&timezone=auto'
   );
 }
@@ -372,11 +399,31 @@ function displayWeather(data) {
     ? `${data.location.admin1}`
     : (data.location.country || data.location.name);
 
+  // Sunrise & sunset (today, in the city's local timezone because of timezone=auto)
+  renderSunTimes(data.daily);
+
   // Render forecasts
   renderHourlyForecast(data.hourly, data.current.time);
   renderDailyForecast(data.daily);
 
   showWeather();
+}
+
+// Show today's sunrise and sunset times
+function renderSunTimes(daily) {
+  // If the daily data is missing, show a friendly fallback
+  if (!daily || !Array.isArray(daily.sunrise) || !Array.isArray(daily.sunset)) {
+    sunriseTimeText.textContent = 'N/A';
+    sunsetTimeText.textContent = 'N/A';
+    console.warn('Sunrise/sunset data is missing from the API response.');
+    return;
+  }
+
+  const sunriseValue = daily.sunrise[0];
+  const sunsetValue = daily.sunset[0];
+
+  sunriseTimeText.textContent = formatSunTime(sunriseValue);
+  sunsetTimeText.textContent = formatSunTime(sunsetValue);
 }
 
 // Show the next 24 hours of forecast

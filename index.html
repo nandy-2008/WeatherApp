@@ -119,6 +119,33 @@
           </div>
         </div>
 
+        <!-- Sunrise and sunset (today, local time) -->
+        <section class="forecast-section sun-section">
+          <div class="section-header">
+            <h3 class="section-title">Sunrise &amp; Sunset</h3>
+            <p class="section-subtitle">Today's local time</p>
+          </div>
+          <div class="sun-cards">
+            <div class="detail-card sun-card">
+              <div class="detail-icon sun-icon" aria-hidden="true">🌅</div>
+              <div class="detail-info">
+                <p class="detail-label">Sunrise</p>
+                <p id="sunrise-time" class="detail-value">--:--</p>
+                <p class="sun-note">Morning</p>
+              </div>
+            </div>
+
+            <div class="detail-card sun-card">
+              <div class="detail-icon sun-icon" aria-hidden="true">🌇</div>
+              <div class="detail-info">
+                <p class="detail-label">Sunset</p>
+                <p id="sunset-time" class="detail-value">--:--</p>
+                <p class="sun-note">Evening</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- 5-day forecast (shown below current weather) -->
         <section class="forecast-section">
           <div class="section-header">
