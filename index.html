@@ -1,0 +1,151 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <div class="weather-card">
+      <!-- Top navigation: app label + controls (dark mode & unit toggle) -->
+      <nav class="top-bar" aria-label="App controls">
+        <p class="app-label">🌤️ Weather App</p>
+        <div class="top-controls">
+          <!-- Unit toggle: switches between Celsius and Fahrenheit -->
+          <button id="unit-toggle" class="control-btn" type="button" aria-label="Switch temperature unit" title="Switch to Fahrenheit">
+            °C / °F
+          </button>
+          <!-- Dark/light mode toggle (saved in localStorage) -->
+          <button id="theme-toggle" class="control-btn theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+            <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+            <span class="theme-toggle-text">Dark</span>
+          </button>
+        </div>
+      </nav>
+
+      <h1 class="title">Check the Weather</h1>
+      <p class="subtitle">Search for a city or use your current location.</p>
+
+      <!-- Search area -->
+      <div class="search-box">
+        <input
+          type="text"
+          id="city-input"
+          class="search-input"
+          placeholder="Enter city name..."
+          aria-label="City name"
+          autocomplete="off"
+        >
+        <button id="search-btn" class="search-btn" type="button">Search</button>
+      </div>
+
+      <!-- Current location button -->
+      <button id="location-btn" class="location-btn" type="button">
+        <span class="location-btn-icon" aria-hidden="true">📍</span>
+        Use my current location
+      </button>
+
+      <!-- Recent searches (filled by JavaScript) -->
+      <div id="recent-searches" class="recent-searches">
+        <div class="recent-header">
+          <p class="recent-title">Recent searches</p>
+          <button id="clear-history-btn" class="clear-history-btn" type="button">Clear</button>
+        </div>
+        <div id="recent-list" class="recent-list">
+          <!-- Recent city buttons will appear here -->
+        </div>
+      </div>
+
+      <!-- Friendly error message (hidden by default) -->
+      <p id="error-message" class="error-message" role="alert"></p>
+
+      <!-- Loading message -->
+      <p id="loading" class="loading">Loading weather data...</p>
+
+      <!-- Weather result (hidden until data loads) -->
+      <div id="weather-result" class="weather-result">
+        <!-- Current weather -->
+        <div class="current-weather">
+          <div class="weather-main">
+            <div class="weather-icon" id="weather-icon" aria-hidden="true">☀️</div>
+            <div class="weather-temp">
+              <span id="temperature" class="temperature">--</span>
+              <span id="unit-label" class="unit">°C</span>
+            </div>
+          </div>
+
+          <p id="condition" class="condition">--</p>
+          <h2 id="city-name" class="city-name">--</h2>
+          <p id="current-date" class="current-date"></p>
+        </div>
+
+        <!-- Current weather details -->
+        <div class="weather-details">
+          <div class="detail-card">
+            <div class="detail-icon">💧</div>
+            <div class="detail-info">
+              <p class="detail-label">Humidity</p>
+              <p id="humidity" class="detail-value">--%</p>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <div class="detail-icon">💨</div>
+            <div class="detail-info">
+              <p class="detail-label">Wind Speed</p>
+              <p id="wind-speed" class="detail-value">-- km/h</p>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <div class="detail-icon">🌡️</div>
+            <div class="detail-info">
+              <p class="detail-label">Feels Like</p>
+              <p id="feels-like" class="detail-value">--°</p>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <div class="detail-icon">📍</div>
+            <div class="detail-info">
+              <p class="detail-label">Location</p>
+              <p id="location-detail" class="detail-value detail-value-small">--</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-day forecast (shown below current weather) -->
+        <section class="forecast-section">
+          <div class="section-header">
+            <h3 class="section-title">5-day forecast</h3>
+            <p class="section-subtitle">Today and the next 4 days</p>
+          </div>
+          <div id="daily-forecast" class="daily-forecast">
+            <!-- Daily cards are added by JavaScript -->
+          </div>
+        </section>
+
+        <!-- Hourly forecast -->
+        <section class="forecast-section">
+          <div class="section-header">
+            <h3 class="section-title">Hourly forecast</h3>
+            <p class="section-subtitle">Next 24 hours (scroll sideways)</p>
+          </div>
+          <div id="hourly-forecast" class="hourly-forecast">
+            <!-- Hourly cards are added by JavaScript -->
+          </div>
+        </section>
+      </div>
+
+      <p class="footer-note">Powered by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> · No API key needed</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
